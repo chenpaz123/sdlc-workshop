@@ -33,7 +33,10 @@ def test_create_a_poll_then_vote():
 
     assert store.load()["votes"] == {"Pizza": 0, "Sushi": 1}
     assert "1 votes so far" in app.caption[0].value
-    assert [line.value for line in app.text] == ["🏆 Sushi: 100% (1 vote)", "Pizza: 0% (0 votes)"]
+    assert [line.value for line in app.text] == [
+        "🏆 \u2068Sushi\u2069: 100% (1 vote)",
+        "\u2068Pizza\u2069: 0% (0 votes)",
+    ]
 
 
 def test_question_and_vote_buttons_show_user_text_as_typed():
@@ -75,9 +78,9 @@ def test_results_list_shows_names_as_typed_in_creation_order_with_every_leader_m
     app = run_app()
 
     assert [line.value for line in app.text] == [
-        "Sushi: 25% (2 votes)",
-        "🏆 *Pizza*: 38% (3 votes)",
-        "🏆 Salad: 37% (3 votes)",
+        "\u2068Sushi\u2069: 25% (2 votes)",
+        "🏆 \u2068*Pizza*\u2069: 38% (3 votes)",
+        "🏆 \u2068Salad\u2069: 37% (3 votes)",
     ]
 
 

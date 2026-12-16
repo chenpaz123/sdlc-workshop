@@ -53,7 +53,8 @@ for option, count in tally(poll):
     trophy = "🏆 " if option in leaders else ""
     noun = "vote" if count == 1 else "votes"
     # st.text: option names are user input and must not be parsed as Markdown.
-    st.text(f"{trophy}{option}: {shares[option]}% ({count} {noun})")
+    # U+2068/U+2069 isolate the name's direction, so a Hebrew name stays before its share.
+    st.text(f"{trophy}\u2068{option}\u2069: {shares[option]}% ({count} {noun})")
 st.caption(f"{total_votes(poll)} votes so far")
 
 if st.button("Reset poll"):
