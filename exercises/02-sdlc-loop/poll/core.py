@@ -41,5 +41,22 @@ def tally(poll: Poll) -> list[tuple[str, int]]:
     return [(option, poll["votes"][option]) for option in poll["options"]]
 
 
+def percentages(poll: Poll) -> dict[str, int]:
+    """Whole-number share per option, summing to 100 (all zeros without votes).
+
+    Largest remainder; equal remainders go to the option created first.
+    """
+    total = total_votes(poll)
+    if not total:
+        return dict.fromkeys(poll["options"], 0)
+    # Integer remainders, so equal shares compare exactly.
+    parts = {option: divmod(poll["votes"][option] * 100, total) for option in poll["options"]}
+    shares = {option: whole for option, (whole, _) in parts.items()}
+    by_remainder = sorted(poll["options"], key=lambda option: -parts[option][1])
+    for option in by_remainder[: 100 - sum(shares.values())]:
+        shares[option] += 1
+    return shares
+
+
 def total_votes(poll: Poll) -> int:
     return sum(poll["votes"].values())

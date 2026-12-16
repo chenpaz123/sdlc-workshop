@@ -4,7 +4,7 @@ import pandas as pd
 import streamlit as st
 
 from poll import store
-from poll.core import create_poll, tally, total_votes, vote
+from poll.core import create_poll, percentages, tally, total_votes, vote
 
 st.set_page_config(page_title="Live Poll", page_icon="🗳️")
 st.title("🗳️ Live Poll")
@@ -36,6 +36,10 @@ with st.form("vote"):
 
 results = pd.DataFrame(tally(poll), columns=["Option", "Votes"]).set_index("Option")
 st.bar_chart(results)
+shares = percentages(poll)
+for option, count in tally(poll):
+    # st.text: option names are user input and must not be parsed as Markdown.
+    st.text(f"{option}: {shares[option]}% ({count} {'vote' if count == 1 else 'votes'})")
 st.caption(f"{total_votes(poll)} votes so far")
 
 if st.button("Reset poll"):

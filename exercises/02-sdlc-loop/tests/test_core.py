@@ -1,6 +1,8 @@
+import itertools
+
 import pytest
 
-from poll.core import create_poll, tally, total_votes, vote
+from poll.core import create_poll, percentages, tally, total_votes, vote
 
 
 def make_poll():
@@ -71,3 +73,35 @@ def test_total_votes_counts_every_vote():
 
 def test_total_votes_is_zero_for_a_new_poll():
     assert total_votes(make_poll()) == 0
+
+
+def with_votes(*counts):
+    options = ["Pizza", "Sushi", "Salad"][: len(counts)]
+    votes = dict(zip(options, counts, strict=True))
+    return {"question": "Lunch?", "options": options, "votes": votes}
+
+
+def test_percentages_give_the_missing_points_to_the_largest_remainders():
+    assert percentages(with_votes(3, 2, 2)) == {"Pizza": 43, "Sushi": 29, "Salad": 28}
+
+
+def test_percentages_break_equal_remainders_by_creation_order():
+    assert percentages(with_votes(1, 1, 1)) == {"Pizza": 34, "Sushi": 33, "Salad": 33}
+
+
+def test_percentages_always_add_up_to_100_once_there_is_a_vote():
+    for counts in itertools.product(range(7), repeat=3):
+        if any(counts):
+            assert sum(percentages(with_votes(*counts)).values()) == 100, counts
+
+
+def test_percentages_are_all_zero_without_votes():
+    assert percentages(make_poll()) == {"Pizza": 0, "Sushi": 0, "Salad": 0}
+
+
+def test_percentages_leave_the_poll_unchanged():
+    poll = with_votes(3, 2, 2)
+
+    percentages(poll)
+
+    assert poll == with_votes(3, 2, 2)
