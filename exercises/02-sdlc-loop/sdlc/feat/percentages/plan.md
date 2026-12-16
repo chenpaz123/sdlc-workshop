@@ -70,7 +70,7 @@ No new dependencies, and `poll/store.py` and `poll.json` do not change.
 - [x] /sdlc:build: all 3 tasks
 - [x] /sdlc:test: 11 criteria mapped, 6 gaps closed
 - [x] /sdlc:review: 6 findings: 5 fixed, 1 won't fix
-- [ ] /sdlc:code-simplify
+- [x] /sdlc:code-simplify: nothing to simplify
 
 ## Test evidence
 
@@ -86,3 +86,4 @@ No new dependencies, and `poll/store.py` and `poll.json` do not change.
 - 2026-12-16 20:23 · task 3 browser check, Chrome, Streamlit 1.65.0: Markdown, link, image, `$`, `:smile:`, addresses and arrows shown as typed
 - 2026-12-16 20:35 · gap pass GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 34 passed, lint clean; four deliberate breaks in a scratch copy each failed the suite
 - 2026-12-16 21:24 · review fixes GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 34 passed, lint clean; Hebrew names checked in Chrome
+- 2026-12-16 21:32 · simplify pass · `uv run python -m pytest -q && uv run python -m ruff check .` → 34 passed, lint clean; no code change
