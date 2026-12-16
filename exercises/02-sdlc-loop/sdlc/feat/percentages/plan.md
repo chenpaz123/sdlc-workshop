@@ -16,7 +16,7 @@ Two pure functions in `poll/core.py`, and one loop in `app.py` that renders unde
   Load the `developing-with-streamlit` skill before editing `app.py`.
 
 - `app.py`: a small `plain(text)` helper that backslash-escapes ASCII punctuation and adds a
-  zero-width space after an escaped `:`, `.` or `@` and between `www` and its dot, used for the
+  zero-width space after an escaped `:`, `.`, `@`, `<`, `>`, `-` or `~` and between `www` and its dot, used for the
   question (`st.subheader`) and the radio (`format_func`, so the voted value stays raw).
   It lives in `app.py` because it is about display, not poll logic.
 
