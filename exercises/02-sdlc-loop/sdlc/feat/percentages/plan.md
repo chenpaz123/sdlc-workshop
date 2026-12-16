@@ -15,6 +15,11 @@ Two pure functions in `poll/core.py`, and one loop in `app.py` that renders unde
   Markdown or HTML (checked in the installed Streamlit 1.65.0), so names show as typed.
   Load the `developing-with-streamlit` skill before editing `app.py`.
 
+- `app.py`: a small `plain(text)` helper that backslash-escapes ASCII punctuation and adds a
+  zero-width space after an escaped `:`, `.` or `@` and between `www` and its dot, used for the
+  question (`st.subheader`) and the radio (`format_func`, so the voted value stays raw).
+  It lives in `app.py` because it is about display, not poll logic.
+
 No new dependencies, and `poll/store.py` and `poll.json` do not change.
 
 ## Tasks
@@ -37,17 +42,28 @@ No new dependencies, and `poll/store.py` and `poll.json` do not change.
   same test expects `🏆 Sushi: 100% (1 vote)` and no 🏆 on Pizza.
 - Files: `poll/core.py`, `app.py`, `tests/test_core.py`, `tests/test_app.py`
 
+### Task 3: Question and vote buttons show text as typed
+
+- Acceptance criteria: spec #10, #11.
+- Test that proves it: in `tests/test_app.py`, written first: create a poll whose question
+  and options contain Markdown, check the escaped subheader and radio labels, vote, and
+  check the vote is stored under the original option. Then a manual browser check of
+  emphasis, link, image, `$`, `:smile:` and bare addresses, because `AppTest` does not render Markdown.
+- Files: `app.py`, `tests/test_app.py`
+
 ## Risks
 
 - Float remainders would break the tie-break on equal shares. Integer `divmod` avoids it, and
   the 1/1/1 test would catch it.
-- The vote buttons (`st.radio`) still render option names as Markdown, so a name such as
-  `*Pizza*` looks different there than in the results. Outside this spec; not changed.
+- Backslash escaping alone leaves bare web and e-mail addresses clickable; the zero-width
+  spaces fix that (browser probe, 2026-12-16, Streamlit 1.65.0). They are copied along with
+  text selected from the screen; stored values do not change. A Streamlit upgrade could
+  change the rendering, and only the browser check would notice.
 
 ## SDLC command coverage
 
-- [x] /sdlc:spec: approved 2026-12-16
-- [x] /sdlc:plan: 2 tasks
+- [x] /sdlc:spec: approved 2026-12-16, revised the same day (criterion 11)
+- [x] /sdlc:plan: 3 tasks
 - [ ] /sdlc:build
 - [ ] /sdlc:test
 - [ ] /sdlc:review

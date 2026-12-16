@@ -13,7 +13,8 @@ In scope:
 - A results list under the existing bar chart, one line per option: name, whole-number
   percentage, vote count, and 🏆 on the leader(s).
 - Share and winner logic as pure functions in `poll/core.py`; `app.py` only renders.
-- Tests in `tests/test_core.py` (written first) and one wiring check in `tests/test_app.py`.
+- Tests in `tests/test_core.py` (written first) and wiring checks in `tests/test_app.py`.
+- The poll question and the vote buttons show user text as typed, not as Markdown.
 
 Out of scope:
 - Changing the bar chart
@@ -35,6 +36,9 @@ Out of scope:
 8. In the app, each option has a line such as `🏆 Pizza: 43% (3 votes)`; one vote reads `1 vote`.
 9. The new core functions do not mutate the poll.
 10. `uv run python -m pytest -q` and `uv run python -m ruff check .` both pass.
+11. Given a question or option containing Markdown (emphasis, link, image), `$` or an emoji
+    shortcode such as `:smile:`, or a bare web or e-mail address, the question and vote buttons show it as typed, and voting
+    for it still records the vote under the original option.
 
 ## Edge cases and decisions
 
@@ -45,7 +49,7 @@ Out of scope:
 | Who wins | Decided by vote count, never by the rounded percentage | Rounding must not affect the winner |
 | Tie for the lead | Every leading option gets 🏆 | There is no single winner |
 | Zero votes | All options show 0%, no 🏆; the only case where the total is not 100 | There is nothing to share out |
-| Option text containing Markdown, such as `*Pizza*` | Shown as typed, not formatted | Proposed by the agent, not discussed in the interview: option names are user input |
+| Question or option containing Markdown, such as `*Pizza*` | Shown as typed everywhere: results, vote buttons, question; `poll.json` keeps the original text | User input must not render links or external images; added 2026-12-16 after the plan review |
 
 ## Open questions
 
