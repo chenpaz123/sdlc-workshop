@@ -2,7 +2,7 @@ import itertools
 
 import pytest
 
-from poll.core import create_poll, percentages, tally, total_votes, vote
+from poll.core import create_poll, percentages, tally, total_votes, vote, winners
 
 
 def make_poll():
@@ -105,3 +105,27 @@ def test_percentages_leave_the_poll_unchanged():
     percentages(poll)
 
     assert poll == with_votes(3, 2, 2)
+
+
+def test_winners_is_the_single_leader():
+    assert winners(with_votes(1, 3, 2)) == ["Sushi"]
+
+
+def test_winners_include_every_option_tied_for_the_lead():
+    assert winners(with_votes(3, 3, 1)) == ["Pizza", "Sushi"]
+
+
+def test_winners_are_decided_by_votes_not_rounded_share():
+    assert winners(with_votes(1, 1, 1)) == ["Pizza", "Sushi", "Salad"]
+
+
+def test_winners_is_empty_without_votes():
+    assert winners(make_poll()) == []
+
+
+def test_winners_leaves_the_poll_unchanged():
+    poll = with_votes(3, 3, 1)
+
+    winners(poll)
+
+    assert poll == with_votes(3, 3, 1)

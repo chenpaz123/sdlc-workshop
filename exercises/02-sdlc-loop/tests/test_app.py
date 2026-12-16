@@ -33,7 +33,7 @@ def test_create_a_poll_then_vote():
 
     assert store.load()["votes"] == {"Pizza": 0, "Sushi": 1}
     assert "1 votes so far" in app.caption[0].value
-    assert [line.value for line in app.text] == ["Sushi: 100% (1 vote)", "Pizza: 0% (0 votes)"]
+    assert [line.value for line in app.text] == ["🏆 Sushi: 100% (1 vote)", "Pizza: 0% (0 votes)"]
 
 
 def test_invalid_poll_shows_an_error():

@@ -64,7 +64,7 @@ No new dependencies, and `poll/store.py` and `poll.json` do not change.
 
 - [x] /sdlc:spec: approved 2026-12-16, revised the same day (criterion 11)
 - [x] /sdlc:plan: 3 tasks
-- [x] /sdlc:build: task 1 of 3
+- [x] /sdlc:build: tasks 1-2 of 3
 - [ ] /sdlc:test
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
@@ -74,3 +74,6 @@ No new dependencies, and `poll/store.py` and `poll.json` do not change.
 - 2026-12-16 · task 1 RED · `uv run python -m pytest -q` → import error, no `percentages` (expected)
 - 2026-12-16 · task 1 RED · `uv run python -m pytest tests/test_app.py -q` → 1 failed, 1 passed (expected)
 - 2026-12-16 20:01 · task 1 GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 22 passed, lint clean
+- 2026-12-16 · task 2 RED · `uv run python -m pytest -q` → import error, no `winners` (expected)
+- 2026-12-16 · task 2 RED · `uv run python -m pytest tests/test_app.py -q` → 1 failed, 1 passed (expected)
+- 2026-12-16 20:07 · task 2 GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 27 passed, lint clean

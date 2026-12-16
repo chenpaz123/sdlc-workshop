@@ -58,5 +58,11 @@ def percentages(poll: Poll) -> dict[str, int]:
     return shares
 
 
+def winners(poll: Poll) -> list[str]:
+    """Options with the most votes, in creation order. Nobody wins without a vote."""
+    top = max(poll["votes"].values())
+    return [option for option in poll["options"] if top and poll["votes"][option] == top]
+
+
 def total_votes(poll: Poll) -> int:
     return sum(poll["votes"].values())
