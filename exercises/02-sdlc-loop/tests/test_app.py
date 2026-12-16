@@ -67,6 +67,29 @@ def test_vote_labels_keep_arrows_as_typed_and_stay_distinct():
     assert plain_dot != hidden_space
 
 
+def test_results_list_shows_names_as_typed_in_creation_order_with_every_leader_marked():
+    options = ["Sushi", "*Pizza*", "Salad"]
+    votes = dict(zip(options, [2, 3, 3], strict=True))
+    store.save({"question": "Lunch?", "options": options, "votes": votes})
+
+    app = run_app()
+
+    assert [line.value for line in app.text] == [
+        "Sushi: 25% (2 votes)",
+        "🏆 *Pizza*: 38% (3 votes)",
+        "🏆 Salad: 37% (3 votes)",
+    ]
+
+
+def test_vote_labels_escape_images_underscores_and_code():
+    app = run_app()
+    app.text_input[0].input("Q")
+    app.text_area[0].input("![x](y)\n_a_ `b`")
+    app.button[0].click().run()
+
+    assert app.radio[0].options == ["\\!\\[x\\]\\(y\\)", "\\_a\\_ \\`b\\`"]
+
+
 def test_invalid_poll_shows_an_error():
     app = run_app()
     app.text_input[0].input("Lunch?")

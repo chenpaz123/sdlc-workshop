@@ -54,7 +54,7 @@ No new dependencies, and `poll/store.py` and `poll.json` do not change.
 ## Risks
 
 - Float remainders would break the tie-break on equal shares. Integer `divmod` avoids it, and
-  the 1/1/1 test would catch it.
+  the 1/1/4 test would catch it.
 - Backslash escaping alone leaves bare web and e-mail addresses clickable; the zero-width
   spaces fix that (browser probe, 2026-12-16, Streamlit 1.65.0). They are copied along with
   text selected from the screen; stored values do not change. A Streamlit upgrade could
@@ -65,7 +65,7 @@ No new dependencies, and `poll/store.py` and `poll.json` do not change.
 - [x] /sdlc:spec: approved 2026-12-16, revised the same day (criterion 11)
 - [x] /sdlc:plan: 3 tasks
 - [x] /sdlc:build: all 3 tasks
-- [ ] /sdlc:test
+- [x] /sdlc:test: 11 criteria mapped, 6 gaps closed
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
 
@@ -81,3 +81,4 @@ No new dependencies, and `poll/store.py` and `poll.json` do not change.
 - 2026-12-16 · task 3 review RED · `uv run python -m pytest -q` → 1 failed, arrows rewritten (expected)
 - 2026-12-16 20:23 · task 3 GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 29 passed, lint clean
 - 2026-12-16 20:23 · task 3 browser check, Chrome, Streamlit 1.65.0: Markdown, link, image, `$`, `:smile:`, addresses and arrows shown as typed
+- 2026-12-16 20:35 · gap pass GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 34 passed, lint clean; four deliberate breaks in a scratch copy each failed the suite

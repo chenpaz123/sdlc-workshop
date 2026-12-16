@@ -100,11 +100,11 @@ def test_percentages_are_all_zero_without_votes():
 
 
 def test_percentages_leave_the_poll_unchanged():
-    poll = with_votes(3, 2, 2)
+    poll = with_votes(2, 2, 3)
 
     percentages(poll)
 
-    assert poll == with_votes(3, 2, 2)
+    assert poll == with_votes(2, 2, 3)
 
 
 def test_winners_is_the_single_leader():
@@ -124,8 +124,20 @@ def test_winners_is_empty_without_votes():
 
 
 def test_winners_leaves_the_poll_unchanged():
-    poll = with_votes(3, 3, 1)
+    poll = with_votes(1, 3, 3)
 
     winners(poll)
 
-    assert poll == with_votes(3, 3, 1)
+    assert poll == with_votes(1, 3, 3)
+
+
+def test_percentages_favor_the_largest_remainder_over_creation_order():
+    assert percentages(with_votes(2, 2, 3)) == {"Pizza": 29, "Sushi": 28, "Salad": 43}
+
+
+def test_percentages_see_equal_remainders_across_different_counts():
+    assert percentages(with_votes(1, 1, 4)) == {"Pizza": 17, "Sushi": 17, "Salad": 66}
+
+
+def test_winners_skip_an_option_that_only_rounds_to_the_leaders_share():
+    assert winners(with_votes(101, 100)) == ["Pizza"]
