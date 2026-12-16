@@ -87,3 +87,4 @@ No new dependencies, and `poll/store.py` and `poll.json` do not change.
 - 2026-12-16 20:35 · gap pass GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 34 passed, lint clean; four deliberate breaks in a scratch copy each failed the suite
 - 2026-12-16 21:24 · review fixes GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 34 passed, lint clean; Hebrew names checked in Chrome
 - 2026-12-16 21:32 · simplify pass · `uv run python -m pytest -q && uv run python -m ruff check .` → 34 passed, lint clean; no code change
+- 2026-12-16 21:34 · PR gate G4 · `uv run python -m pytest -q && uv run python -m ruff check .` → 34 passed, lint clean
