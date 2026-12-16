@@ -62,12 +62,13 @@ def test_question_and_vote_buttons_show_user_text_as_typed():
 def test_vote_labels_keep_arrows_as_typed_and_stay_distinct():
     app = run_app()
     app.text_input[0].input("Q")
-    app.text_area[0].input("a -> b\nwww.\nwww\u200b.")
+    app.text_area[0].input("a -> b\nwww.\nwww\u200b.\n<- ~= WWW.A")
     app.button[0].click().run()
 
-    arrow, plain_dot, hidden_space = app.radio[0].options
+    arrow, plain_dot, hidden_space, mixed = app.radio[0].options
     assert arrow == "a \\-\u200b\\>\u200b b"
     assert plain_dot != hidden_space
+    assert mixed == "\\<\u200b\\-\u200b \\~\u200b\\= WWW\u200b\\.\u200bA"
 
 
 def test_results_list_shows_names_as_typed_in_creation_order_with_every_leader_marked():
