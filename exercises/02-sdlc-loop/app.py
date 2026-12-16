@@ -1,10 +1,21 @@
 """Streamlit view. Keep it thin: load state, call poll.core, render."""
 
+import re
+
 import pandas as pd
 import streamlit as st
 
 from poll import store
 from poll.core import create_poll, percentages, tally, total_votes, vote, winners
+
+
+def plain(text: str) -> str:
+    """Make Streamlit's Markdown labels and headings show user text as typed."""
+    escaped = re.sub(r"([!-/:-@\[-`{-~])", r"\\\1", text)  # every ASCII punctuation mark
+    # A zero-width space stops what escaping cannot: bare web and e-mail addresses, and arrows
+    # or dashes such as -> -- >=. Keeping typed ones before "www." keeps labels distinct.
+    return re.sub(r"((?i:www)\u200b*(?=\\\.)|\\[:.@<>~-])", "\\1\u200b", escaped)
+
 
 st.set_page_config(page_title="Live Poll", page_icon="🗳️")
 st.title("🗳️ Live Poll")
@@ -26,10 +37,10 @@ if poll is None:
             st.rerun()
     st.stop()
 
-st.subheader(poll["question"])
+st.subheader(plain(poll["question"]))
 
 with st.form("vote"):
-    choice = st.radio("Your vote", poll["options"])
+    choice = st.radio("Your vote", poll["options"], format_func=plain)
     if st.form_submit_button("Vote"):
         store.save(vote(poll, choice))
         st.rerun()
