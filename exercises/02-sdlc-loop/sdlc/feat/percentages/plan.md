@@ -1,0 +1,57 @@
+# Plan: Percentages and a winner
+
+Spec: [spec.md](spec.md)
+
+## Approach
+
+Two pure functions in `poll/core.py`, and one loop in `app.py` that renders under the bar chart.
+
+- `percentages(poll) -> dict[str, int]`: largest remainder in integer arithmetic
+  (`divmod(votes * 100, total)`), so equal remainders compare exactly. A stable sort over
+  `poll["options"]` gives the creation-order tie-break. Zero votes returns all zeros.
+- `winners(poll) -> list[str]`: the options holding the highest vote count, in creation order.
+  Empty when there are no votes. Uses counts, never percentages.
+- `app.py`: one `st.text` line per option, in `tally(poll)` order. `st.text` does not parse
+  Markdown or HTML (checked in the installed Streamlit 1.65.0), so names show as typed.
+  Load the `developing-with-streamlit` skill before editing `app.py`.
+
+No new dependencies, and `poll/store.py` and `poll.json` do not change.
+
+## Tasks
+
+### Task 1: Each option shows its share
+
+- Acceptance criteria: spec #1, #2, #3, #6 (shares), #7, #8 (without 🏆), #9, #10.
+  A line reads `Pizza: 43% (3 votes)`, or `(1 vote)`.
+- Test that proves it: in `tests/test_core.py`, written first: 3/2/2 gives 43/29/28; 1/1/1
+  gives 34/33/33; the total is 100 for every three-option count from 0 to 6 except all zeros;
+  zero votes gives all 0; the poll is not mutated. In `tests/test_app.py`, extend
+  `test_create_a_poll_then_vote` to check `Pizza: 0% (0 votes)` and `Sushi: 100% (1 vote)`.
+- Files: `poll/core.py`, `app.py`, `tests/test_core.py`, `tests/test_app.py`
+
+### Task 2: The winner gets 🏆
+
+- Acceptance criteria: spec #4, #5, #6 (no winner), #8 (with 🏆), #9, #10.
+- Test that proves it: in `tests/test_core.py`, written first: a single leader; 3/3/1 marks
+  both leaders; zero votes marks nobody; the poll is not mutated. In `tests/test_app.py`, the
+  same test expects `🏆 Sushi: 100% (1 vote)` and no 🏆 on Pizza.
+- Files: `poll/core.py`, `app.py`, `tests/test_core.py`, `tests/test_app.py`
+
+## Risks
+
+- Float remainders would break the tie-break on equal shares. Integer `divmod` avoids it, and
+  the 1/1/1 test would catch it.
+- The vote buttons (`st.radio`) still render option names as Markdown, so a name such as
+  `*Pizza*` looks different there than in the results. Outside this spec; not changed.
+
+## SDLC command coverage
+
+- [x] /sdlc:spec: approved 2026-12-16
+- [x] /sdlc:plan: 2 tasks
+- [ ] /sdlc:build
+- [ ] /sdlc:test
+- [ ] /sdlc:review
+- [ ] /sdlc:code-simplify
+
+## Test evidence
+
